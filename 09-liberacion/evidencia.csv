@@ -1,0 +1,17 @@
+version,prueba,escenario,esperado,detectado,cumple
+1,T01,Lote válido,aceptar,aceptar,1
+1,T02,ID repetido,R1,R1,1
+1,T03,Tienda desconocida,R2,R2,1
+1,T04,Diferencia de un centavo,aceptar,aceptar,1
+1,T05,Diferencia de dos centavos,R3,R3,1
+1,T06,Falta una tienda,R4,aceptar,0
+1,T07,Carga vacía,R4,aceptar,0
+1,T08,Faltante y desfase,R3 R4,R3,0
+2,T01,Lote válido,aceptar,aceptar,1
+2,T02,ID repetido,R1,R1,1
+2,T03,Tienda desconocida,R2,R2,1
+2,T04,Diferencia de un centavo,aceptar,aceptar,1
+2,T05,Diferencia de dos centavos,R3,R3,1
+2,T06,Falta una tienda,R4,R4,1
+2,T07,Carga vacía,R4,R4,1
+2,T08,Faltante y desfase,R3 R4,R3 R4,1

@@ -1,0 +1,9 @@
+id,iniciativa,costo_miles_mxn,jornadas,ahorro_anual_miles_mxn,requiere
+A,Catálogo de proveedores,95,16,70,
+B,Conciliación de facturas,180,32,265,A
+C,Alertas de vencimiento,85,14,105,A
+D,Inventario por sucursal,230,37,310,
+E,Reposición automática,165,28,275,D
+F,Registro digital de gastos,110,26,185,
+G,Auditoría del catálogo,75,9,68,A
+H,Panel de consumo,90,18,126,
