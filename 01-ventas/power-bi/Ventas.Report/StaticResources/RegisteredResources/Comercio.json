@@ -1,0 +1,41 @@
+{
+  "name": "Comercio",
+  "dataColors": [
+    "#097564",
+    "#DB7650",
+    "#324967",
+    "#C1AB51",
+    "#64970D"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#153D39",
+  "tableAccent": "#097564",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontSize": 13,
+            "fontColor": {
+              "solid": {
+                "color": "#163A36"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

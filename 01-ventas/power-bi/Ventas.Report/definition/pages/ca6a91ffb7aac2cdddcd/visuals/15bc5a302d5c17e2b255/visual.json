@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "15bc5a302d5c17e2b255",
+  "position": {
+    "x": 16,
+    "y": 483,
+    "width": 1244,
+    "height": 226,
+    "z": 8000,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Categoría"
+                }
+              },
+              "queryRef": "Ventas.Categoría",
+              "nativeQueryRef": "Categoría"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Ventas 2022"
+                }
+              },
+              "queryRef": "Ventas.Ventas 2022",
+              "nativeQueryRef": "Ventas 2022"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Ventas 2023"
+                }
+              },
+              "queryRef": "Ventas.Ventas 2023",
+              "nativeQueryRef": "Ventas 2023"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Presupuesto"
+                }
+              },
+              "queryRef": "Ventas.Presupuesto",
+              "nativeQueryRef": "Presupuesto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Diferencia vs meta"
+                }
+              },
+              "queryRef": "Ventas.Diferencia vs meta",
+              "nativeQueryRef": "Diferencia vs meta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Costo 2023"
+                }
+              },
+              "queryRef": "Ventas.Costo 2023",
+              "nativeQueryRef": "Costo 2023"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Utilidad 2023"
+                }
+              },
+              "queryRef": "Ventas.Utilidad 2023",
+              "nativeQueryRef": "Utilidad 2023"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Ventas"
+                  }
+                },
+                "Property": "Ventas 2023"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Enero a septiembre de 2023 frente al mismo periodo de 2022. Importes en USD.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

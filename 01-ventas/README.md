@@ -2,7 +2,9 @@
 
 En las 50 tiendas de Maven Toys, la utilidad bruta aumentó $252,205 USD de enero a septiembre de 2023 frente al mismo periodo de 2022. Por cada 100 dólares vendidos quedaron $26.20 después del costo de mercancía, frente a $29.55 el año anterior.
 
-[Descargar el libro de Excel](ventas.xlsx)
+[Explorar el tablero web](https://alfredoacostavera.github.io/#01-ventas) · [Descargar el proyecto de Power BI](Ventas-Power-BI.zip) · [Descargar el libro de Excel](ventas.xlsx)
+
+El [informe de Power BI](POWER-BI.md) permite comparar ventas y presupuesto, y después revisar qué categorías explican el cambio de utilidad. Cuenta con filtros de mes y categoría. En la web también se puede cambiar la meta de crecimiento.
 
 ![Comparación de ventas y presupuesto](margen.png)
 

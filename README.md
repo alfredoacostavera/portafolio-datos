@@ -8,13 +8,13 @@ Ingeniero informático y estudiante de la Maestría en Ingeniería de Software. 
 
 | Pregunta | Resultado | Evidencia |
 |---|---|---|
-| ¿Qué categoría conviene revisar aunque la cadena venda más? | Electrónica perdió $210,260 USD de utilidad bruta. | [Ventas y presupuesto en Excel](01-ventas/) |
+| ¿Qué categoría conviene revisar aunque la cadena venda más? | Electrónica perdió $210,260 USD de utilidad bruta. | [Ventas con Power BI y Excel](01-ventas/) |
 | ¿Vale la pena gastar $3,000 MXN en adelantar el tablero? | La integración seguiría bloqueando la entrega. | [Ruta crítica y valor ganado](04-implantacion/) |
 | ¿Alcanza con revisar el 21 % de los registros? | El corte incluye el 52 % de los registros con defecto y abarca el 64 % del código. | [Análisis reproducible de KC1](03-calidad/) |
 
 ## Análisis de datos
 
-1. [Rentabilidad en 50 jugueterías](01-ventas/) — presupuesto editable, costos de catálogo y una tabla dinámica. Caso de una cadena ficticia.
+1. [Rentabilidad en 50 jugueterías](01-ventas/) — dos páginas de Power BI, 17 medidas DAX y un presupuesto editable en Excel. Caso de una cadena ficticia.
 2. [Retrasos y satisfacción en Olist](02-entregas/) — consultas SQL que conservan una fila por pedido, incluso cuando hay varias encuestas.
 3. [Prioridad de revisión de software](03-calidad/) — métricas de KC1, reducción de dimensionalidad, agrupamiento y validación por perfiles.
 4. [Pronóstico de demanda de bicicletas](06-demanda/) — prueba temporal de 92 días con una comparación contra la semana anterior.
@@ -29,7 +29,7 @@ Ingeniero informático y estudiante de la Maestría en Ingeniería de Software. 
 
 ## Reproducir los resultados
 
-Los informes, las gráficas y las salidas agregadas se pueden consultar sin instalar software. Cada carpeta incluye su fuente, el alcance y el comando para repetir el cálculo. El libro de Excel se descarga desde el primer caso.
+Los informes, las gráficas y las salidas agregadas se pueden consultar sin instalar software. Cada carpeta incluye su fuente, el alcance y el comando para repetir el cálculo. El primer caso incluye el [proyecto editable de Power BI](01-ventas/Ventas-Power-BI.zip), su [guía de apertura](01-ventas/POWER-BI.md) y el [tablero web](https://alfredoacostavera.github.io/#01-ventas).
 
 Para ejecutar el código, utiliza Python 3.12. Desde la raíz, en PowerShell, crea un entorno e instala las bibliotecas.
 

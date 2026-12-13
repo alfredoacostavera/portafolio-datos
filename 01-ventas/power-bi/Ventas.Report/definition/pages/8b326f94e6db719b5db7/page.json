@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "8b326f94e6db719b5db7",
+  "displayName": "Rentabilidad por categoría",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 720
+}

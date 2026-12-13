@@ -5,6 +5,7 @@
 | Limpieza e integración | Claves únicas, precios en centavos y unión de ventas con el catálogo | [Preparación de ventas](01-ventas/preparar.py) |
 | Excel | Filtros en Datos, tabla dinámica en Cruce, búsqueda de margen en C16 y meta de crecimiento en C5 | [Libro de trabajo](01-ventas/ventas.xlsx) |
 | Análisis empresarial | Ventas y costo de mercancía, utilidad bruta, presupuesto y variaciones | [Informe comercial](01-ventas/) |
+| Power BI | Power Query, modelo de importación, 17 medidas DAX, filtros y dos páginas de informe | [Proyecto editable](01-ventas/power-bi/) y [guía](01-ventas/POWER-BI.md) |
 | Bases relacionales | Clientes, pedidos y opiniones con integridad referencial, índice y vista de una fila por pedido | [Modelo de SQLite](02-entregas/modelo.sql) |
 | SQL para reportes | Uniones, agrupación, tramos de retraso, denominadores y filtro de volumen | [Consultas](02-entregas/analisis.sql) |
 | Minería de datos y análisis exploratorio | Desbalance, nulos, extremos, perfiles repetidos, K-Means, PCA y clasificación por grupos de validación | [Notebook de Python](03-calidad/analisis.ipynb) |

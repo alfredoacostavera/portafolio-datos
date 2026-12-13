@@ -1,0 +1,174 @@
+{
+  "name": "Ventas",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "es-MX",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "es-MX",
+    "tables": [
+      {
+        "name": "Ventas",
+        "columns": [
+          {
+            "name": "Año",
+            "dataType": "int64",
+            "sourceColumn": "Año",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Orden",
+            "dataType": "int64",
+            "sourceColumn": "Orden",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Mes",
+            "dataType": "string",
+            "sourceColumn": "Mes",
+            "summarizeBy": "none",
+            "sortByColumn": "Orden"
+          },
+          {
+            "name": "Categoría",
+            "dataType": "string",
+            "sourceColumn": "Categoría",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Unidades",
+            "dataType": "int64",
+            "sourceColumn": "Unidades",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Ingreso USD",
+            "dataType": "decimal",
+            "sourceColumn": "Ingreso USD",
+            "summarizeBy": "sum",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Costo USD",
+            "dataType": "decimal",
+            "sourceColumn": "Costo USD",
+            "summarizeBy": "sum",
+            "formatString": "$#,##0;($#,##0);$0"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Importe",
+            "expression": "SUM(Ventas[Ingreso USD])",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Costo",
+            "expression": "SUM(Ventas[Costo USD])",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Utilidad",
+            "expression": "[Importe] - [Costo]",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Margen",
+            "expression": "DIVIDE([Utilidad], [Importe])",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Ventas 2022",
+            "expression": "CALCULATE([Importe], Ventas[Año] = 2022)",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Utilidad 2022",
+            "expression": "CALCULATE([Utilidad], Ventas[Año] = 2022)",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Margen 2022",
+            "expression": "CALCULATE([Margen], Ventas[Año] = 2022)",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Costo 2022",
+            "expression": "CALCULATE([Costo], Ventas[Año] = 2022)",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Ventas 2023",
+            "expression": "CALCULATE([Importe], Ventas[Año] = 2023)",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Utilidad 2023",
+            "expression": "CALCULATE([Utilidad], Ventas[Año] = 2023)",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Margen 2023",
+            "expression": "CALCULATE([Margen], Ventas[Año] = 2023)",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Costo 2023",
+            "expression": "CALCULATE([Costo], Ventas[Año] = 2023)",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Crecimiento",
+            "expression": "DIVIDE([Ventas 2023] - [Ventas 2022], [Ventas 2022])",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Presupuesto",
+            "expression": "[Ventas 2022] * 1.15",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Diferencia vs meta",
+            "expression": "[Ventas 2023] - [Presupuesto]",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Cambio de utilidad",
+            "expression": "[Utilidad 2023] - [Utilidad 2022]",
+            "formatString": "$#,##0;($#,##0);$0"
+          },
+          {
+            "name": "Cambio en puntos",
+            "expression": "100 * ([Margen 2023] - [Margen 2022])",
+            "formatString": "0.00 \"pp\";-0.00 \"pp\";0.00 \"pp\""
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Ventas",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Contenido = Binary.FromText(\"bWVzLGNhdGVnb3JpYSx1bmlkYWRlcyx2ZW50YXNfdXNkLGNvc3RvX3VzZAoyMDIyLTAxLEFydCAmIENyYWZ0cyw0MjgyLDM1MDk3LjE4LDI1MTY5LjE4CjIwMjItMDEsRWxlY3Ryb25pY3MsODkzOCwxNDMwODguNjIsNzQwNjguNjIKMjAyMi0wMSxHYW1lcyw4ODAyLDk3NTc1Ljk4LDY5MjY3Ljk4CjIwMjItMDEsU3BvcnRzICYgT3V0ZG9vcnMsNTMxMiw3NDk0NS44OCw1NTUzNi44OAoyMDIyLTAxLFRveXMsMTA2NzUsMTkxODQ3LjI1LDE1MTM4Ni4yNQoyMDIyLTAyLEFydCAmIENyYWZ0cyw0NzI3LDMzODgyLjczLDI0MTQyLjczCjIwMjItMDIsRWxlY3Ryb25pY3MsODM1OSwxMzMzNTMuNDEsNjg2NzcuNDEKMjAyMi0wMixHYW1lcyw3ODk4LDkwMTQ3LjAyLDY0MzgzLjAyCjIwMjItMDIsU3BvcnRzICYgT3V0ZG9vcnMsNTQ1MSw3MzMzOC40OSw1NTM5My40OQoyMDIyLTAyLFRveXMsMTA1MDAsMjEwNjMwLjAwLDE2Njg5NC4wMAoyMDIyLTAzLEFydCAmIENyYWZ0cyw2MDI5LDUxNzAwLjcxLDM2NDAxLjcxCjIwMjItMDMsRWxlY3Ryb25pY3MsODQ2NywxMzM3ODQuMzMsNjc5MjAuMzMKMjAyMi0wMyxHYW1lcyw3NzQ1LDg5NTI2LjU1LDY0NTQ0LjU1CjIwMjItMDMsU3BvcnRzICYgT3V0ZG9vcnMsNTk0NCw3Njc0NC41Niw1OTQ2MS41NgoyMDIyLTAzLFRveXMsMTE3OTYsMjM3NzI5LjA0LDE4NzE2NS4wNAoyMDIyLTA0LEFydCAmIENyYWZ0cyw3Mjk2LDY1MzQ0LjA0LDQ2MDkzLjA0CjIwMjItMDQsRWxlY3Ryb25pY3MsODAyNCwxMjg2MDYuNzYsNjY2ODUuNzYKMjAyMi0wNCxHYW1lcyw5MDkxLDEwMDE2NC4wOSw3MTc2My4wOQoyMDIyLTA0LFNwb3J0cyAmIE91dGRvb3JzLDgzODIsMTAzNzMzLjE4LDgxMjg1LjE4CjIwMjItMDQsVG95cywxNDMwOSwyODMyMjQuOTEsMjI1MTQ2LjkxCjIwMjItMDUsQXJ0ICYgQ3JhZnRzLDc3MTMsNzA5ODguODcsNTE0MzEuODcKMjAyMi0wNSxFbGVjdHJvbmljcyw3NDk2LDExODEwNy4wNCw1OTcwNS4wNAoyMDIyLTA1LEdhbWVzLDgxMzksODkxOTcuNjEsNjA1NjkuNjEKMjAyMi0wNSxTcG9ydHMgJiBPdXRkb29ycyw3NDE3LDk0NDYwLjgzLDcyNzQxLjgzCjIwMjItMDUsVG95cywxNjE0NSwyOTk2MTUuNTUsMjQxMDI3LjU1CjIwMjItMDYsQXJ0ICYgQ3JhZnRzLDc5ODgsNjMwNTYuMTIsNDYyNzcuMTIKMjAyMi0wNixFbGVjdHJvbmljcyw3MjE3LDExNjAwMy44Myw2MDQwMC44MwoyMDIyLTA2LEdhbWVzLDkyMjgsMTAyMzEzLjcyLDY3ODUyLjcyCjIwMjItMDYsU3BvcnRzICYgT3V0ZG9vcnMsMTAxNDUsMTIwODY2LjU1LDk2NzY4LjU1CjIwMjItMDYsVG95cywxMjYwMCwyNTk3NDAuMDAsMjAwODY2LjAwCjIwMjItMDcsQXJ0ICYgQ3JhZnRzLDg2NTAsNjU2NTEuNTAsNDg5ODIuNTAKMjAyMi0wNyxFbGVjdHJvbmljcyw3MjExLDExNDYyMi44OSw1ODgwMC44OQoyMDIyLTA3LEdhbWVzLDkzNzksOTk3ODIuMjEsNjQzNzUuMjEKMjAyMi0wNyxTcG9ydHMgJiBPdXRkb29ycywxMTE0MSwxMjk1NjguNTksMTA0MDg4LjU5CjIwMjItMDcsVG95cyw5Nzk2LDE0NjQwOS4wNCwxMDI4NjUuMDQKMjAyMi0wOCxBcnQgJiBDcmFmdHMsODc3Nyw1NzA1NS4yMyw0MTYwNy4yMwoyMDIyLTA4LEVsZWN0cm9uaWNzLDc1OTQsMTIyOTMwLjA2LDY0OTc4LjA2CjIwMjItMDgsR2FtZXMsNzQ2MCw3OTQxNi40MCw1MTU0Ny40MAoyMDIyLTA4LFNwb3J0cyAmIE91dGRvb3JzLDc1NTEsODk0MDguNDksNzA4NTIuNDkKMjAyMi0wOCxUb3lzLDg1NDUsMTQwNjEyLjU1LDEwMTUwNi41NQoyMDIyLTA5LEFydCAmIENyYWZ0cywxMTQxMSw2ODM2OS44OSw0NjM4MC44OQoyMDIyLTA5LEVsZWN0cm9uaWNzLDY0MjEsMTA2OTgwLjc5LDU4OTUwLjc5CjIwMjItMDksR2FtZXMsNzQ5MCw4MTgzMy4xMCw1Mzg0Ni4xMAoyMDIyLTA5LFNwb3J0cyAmIE91dGRvb3JzLDYxMzksNzg2OTguNjEsNjA2NjMuNjEKMjAyMi0wOSxUb3lzLDEwNzM1LDI0OTk2MS42NSwxOTk2MDUuNjUKMjAyMy0wMSxBcnQgJiBDcmFmdHMsMjE0NzgsMTk1OTA1LjIyLDE0NTIwNy4yMgoyMDIzLTAxLEVsZWN0cm9uaWNzLDU4MTksMTAyNzc0LjgxLDYxMDU0LjgxCjIwMjMtMDEsR2FtZXMsMTE5ODEsMTM5ODA5LjE5LDk3OTg1LjE5CjIwMjMtMDEsU3BvcnRzICYgT3V0ZG9vcnMsNjM5NCw4OTU0OC4wNiw2NjMwMy4wNgoyMDIzLTAxLFRveXMsMTA4MDYsMjE5MTU4Ljk0LDE3MTU3MS45NAoyMDIzLTAyLEFydCAmIENyYWZ0cywyMDc5MCwxODc3MTMuMTAsMTM4MjE3LjEwCjIwMjMtMDIsRWxlY3Ryb25pY3MsNTUzMSw5ODk5OS42OSw1OTc1My42OQoyMDIzLTAyLEdhbWVzLDEwNjk3LDEzMTc0NS4wMyw5NTk4Ny4wMwoyMDIzLTAyLFNwb3J0cyAmIE91dGRvb3JzLDYxODgsODU4NDguMTIsNjM5OTkuMTIKMjAyMy0wMixUb3lzLDExMzc1LDIxODMyNi4yNSwxNzUzNjEuMjUKMjAyMy0wMyxBcnQgJiBDcmFmdHMsMjU1ODcsMjA1ODQ4LjEzLDE0OTc4NC4xMwoyMDIzLTAzLEVsZWN0cm9uaWNzLDU3MzQsMTAxMTExLjY2LDU5OTMwLjY2CjIwMjMtMDMsR2FtZXMsMTE1NDEsMTMxMjUyLjU5LDkxMjQ4LjU5CjIwMjMtMDMsU3BvcnRzICYgT3V0ZG9vcnMsMTAzNTcsMTQyMTAzLjQzLDEwNzQyMS40MwoyMDIzLTAzLFRveXMsMTYxMTcsMzAzMTk5LjgzLDI0MzIyMS44MwoyMDIzLTA0LEFydCAmIENyYWZ0cywyNTY4NSwyMzAyOTkuMTUsMTcyNTc5LjE1CjIwMjMtMDQsRWxlY3Ryb25pY3MsNTA4NCw4OTE3NC4xNiw1MjQ2Ny4xNgoyMDIzLTA0LEdhbWVzLDEwNzE4LDEyMTE5Ni44Miw4MzE4Mi44MgoyMDIzLTA0LFNwb3J0cyAmIE91dGRvb3JzLDk3NzMsMTI5MjY1LjI3LDk5MjU4LjI3CjIwMjMtMDQsVG95cywxNDMzMywyNTc3NTUuNjcsMjA1MTA3LjY3CjIwMjMtMDUsQXJ0ICYgQ3JhZnRzLDI0MjEzLDIyNjg0My44NywxNzAzNjguODcKMjAyMy0wNSxFbGVjdHJvbmljcyw0NjgxLDgzOTA0LjE5LDUwNzEyLjE5CjIwMjMtMDUsR2FtZXMsOTE3MSwxMDg4MTQuMjksNzcwODguMjkKMjAyMy0wNSxTcG9ydHMgJiBPdXRkb29ycywxMDUyMSwxMzczODEuNzksMTA0ODI5Ljc5CjIwMjMtMDUsVG95cywxNTI2NSwyNjgzNzUuMzUsMjExOTczLjM1CjIwMjMtMDYsQXJ0ICYgQ3JhZnRzLDIzNzM0LDIwMjcyNS42NiwxNTIyMjQuNjYKMjAyMy0wNixFbGVjdHJvbmljcyw0NzY2LDg0NjA0LjM0LDUwNDY2LjM0CjIwMjMtMDYsR2FtZXMsODcxNyw5OTE5My44Myw2Nzk5Ni44MwoyMDIzLTA2LFNwb3J0cyAmIE91dGRvb3JzLDEwNzI3LDEyOTYyNi43MywxMDA2MjEuNzMKMjAyMy0wNixUb3lzLDE2MzMxLDI5MjE0OC42OSwyMjk3NzcuNjkKMjAyMy0wNyxBcnQgJiBDcmFmdHMsMjI1MDIsMjA2ODYyLjk4LDE1MjA2Mi45OAoyMDIzLTA3LEVsZWN0cm9uaWNzLDUwODUsODg1OTcuMTUsNTE2MzAuMTUKMjAyMy0wNyxHYW1lcyw5NDQyLDEwNzI3Mi41OCw3NTMxNi41OAoyMDIzLTA3LFNwb3J0cyAmIE91dGRvb3JzLDEwMzgzLDEyODkzMS4xNywxMDAxMDguMTcKMjAyMy0wNyxUb3lzLDE2MjAyLDI5NjY4NC45OCwyMzk0MjMuOTgKMjAyMy0wOCxBcnQgJiBDcmFmdHMsMTc4MzcsMTU1Mjk1LjYzLDExMDY5Mi42MwoyMDIzLTA4LEVsZWN0cm9uaWNzLDQ4MTIsODQ1OTguODgsNDk5MTMuODgKMjAyMy0wOCxHYW1lcyw3NjU0LDg2NzU3LjQ2LDYyMTQ2LjQ2CjIwMjMtMDgsU3BvcnRzICYgT3V0ZG9vcnMsNzc0MSw5ODc2My41OSw3NTQ3OS41OQoyMDIzLTA4LFRveXMsMTMxNDksMjM1NDYxLjUxLDE4NzYwNi41MQoyMDIzLTA5LEFydCAmIENyYWZ0cywyMTIzNiwxODcyMjkuNjQsMTI3MTgxLjY0CjIwMjMtMDksRWxlY3Ryb25pY3MsNDA4Miw3MjU0Ny4xOCw0MzM1My4xOAoyMDIzLTA5LEdhbWVzLDYzMTEsNzIxNTAuODksNTE2MjguODkKMjAyMy0wOSxTcG9ydHMgJiBPdXRkb29ycyw4MjQ2LDExMTQ2My41NCw4NDIxOC41NAoyMDIzLTA5LFRveXMsMTIyNzcsMjE0ODAzLjIzLDE3MTM2Ny4yMwo=\", BinaryEncoding.Base64),",
+                "    Origen = Csv.Document(Contenido,[Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),",
+                "    Tipos = Table.TransformColumnTypes(Cabeceras,{{\"mes\",type text},{\"categoria\",type text},{\"unidades\",Int64.Type},{\"ventas_usd\",Currency.Type},{\"costo_usd\",Currency.Type}},\"en-US\"),",
+                "    Anio = Table.AddColumn(Tipos,\"Año\",each Number.FromText(Text.Start([mes],4)),Int64.Type),",
+                "    Orden = Table.AddColumn(Anio,\"Orden\",each Number.FromText(Text.End([mes],2)),Int64.Type),",
+                "    Meses = {\"Ene\",\"Feb\",\"Mar\",\"Abr\",\"May\",\"Jun\",\"Jul\",\"Ago\",\"Sep\"},",
+                "    Periodo = Table.AddColumn(Orden,\"Mes corto\",each Meses{[Orden]-1},type text),",
+                "    Categorias = [#\"Art & Crafts\"=\"Arte y manualidades\", Electronics=\"Electrónica\", Games=\"Juegos\", #\"Sports & Outdoors\"=\"Deportes y aire libre\",Toys=\"Juguetes\"],",
+                "    Traduccion = Table.TransformColumns(Periodo,{{\"categoria\",each Record.Field(Categorias,_),type text}}),",
+                "    Resultado = Table.RenameColumns(Table.RemoveColumns(Traduccion,{\"mes\"}),{{\"Mes corto\",\"Mes\"},{\"categoria\",\"Categoría\"},{\"unidades\",\"Unidades\"},{\"ventas_usd\",\"Ingreso USD\"},{\"costo_usd\",\"Costo USD\"}})",
+                "in",
+                "    Resultado"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

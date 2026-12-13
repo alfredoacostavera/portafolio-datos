@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "b68d8315a73bd9789c47",
+  "position": {
+    "x": 16,
+    "y": 483,
+    "width": 1244,
+    "height": 226,
+    "z": 8000,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Categoría"
+                }
+              },
+              "queryRef": "Ventas.Categoría",
+              "nativeQueryRef": "Categoría"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Margen 2022"
+                }
+              },
+              "queryRef": "Ventas.Margen 2022",
+              "nativeQueryRef": "Margen 2022"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Margen 2023"
+                }
+              },
+              "queryRef": "Ventas.Margen 2023",
+              "nativeQueryRef": "Margen 2023"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Cambio en puntos"
+                }
+              },
+              "queryRef": "Ventas.Cambio en puntos",
+              "nativeQueryRef": "Cambio en puntos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Utilidad 2022"
+                }
+              },
+              "queryRef": "Ventas.Utilidad 2022",
+              "nativeQueryRef": "Utilidad 2022"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Utilidad 2023"
+                }
+              },
+              "queryRef": "Ventas.Utilidad 2023",
+              "nativeQueryRef": "Utilidad 2023"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Cambio de utilidad"
+                }
+              },
+              "queryRef": "Ventas.Cambio de utilidad",
+              "nativeQueryRef": "Cambio de utilidad"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Ventas"
+                  }
+                },
+                "Property": "Cambio de utilidad"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Enero a septiembre de 2023 frente al mismo periodo de 2022. Importes en USD.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

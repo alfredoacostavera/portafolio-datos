@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 *.arff
 *.zip
+!01-ventas/Ventas-Power-BI.zip
+.pbi/
 *.sqlite*
 .ipynb_checkpoints/
 .venv/
