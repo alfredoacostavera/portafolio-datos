@@ -1,0 +1,4 @@
+prueba,n,negativas_detectadas,negativas_omitidas,falsas_alertas,positivas_correctas,f1_negativa,f1_base_todas_negativas
+amazon_cells,975,382,109,110,374,0.7772,0.6698
+imdb,993,424,73,217,279,0.7452,0.6671
+yelp,992,403,91,142,356,0.7757,0.6649
