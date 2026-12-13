@@ -1,0 +1,11 @@
+id,paquete,rol,depende,dias_base,presupuesto_mxn,avance,costo_mxn,dias_restantes
+A,Alcance y criterios,Producto,,3,12000,1,12000,0
+B,Mapa de datos,Datos,A,5,20000,1,23000,0
+C,Prototipo de ventas,BI,A,6,24000,1,25500,0
+D,Integración de tiendas,Datos,B,8,48000,0.5,35500,7
+E,Tablero de margen,BI,C,6,30000,0.6666666666666666,22000,2
+F,Conciliación,Control,D E,4,20000,0,0,4
+G,Prueba con usuarios,Producto,F,3,15000,0,0,3
+H,Manual de usuario,BI,E,4,12000,0,0,4
+I,Capacitación,Operaciones,G H,2,8000,0,0,2
+J,Despliegue,Datos,I,1,6000,0,0,1
